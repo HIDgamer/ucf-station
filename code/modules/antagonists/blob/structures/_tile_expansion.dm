@@ -2,7 +2,7 @@
 
 /obj/structure/blob/proc/consume_tile(mob/eye/blob/consuming)
 	for(var/atom/thing in loc)
-		if(!thing.can_blob_attack() || HAS_TRAIT(thing, TRAIT_BLOB_ALLY))
+		if(QDELETED(thing) || !thing.can_blob_attack() || HAS_TRAIT(thing, TRAIT_BLOB_ALLY))
 			continue
 		if(isliving(thing) && blob_team) // Make sure to inject strain-reagents with automatic attacks when needed.
 			blob_team.blobstrain.attack_living(thing, attacker = consuming)
@@ -47,6 +47,8 @@
 		make_blob = FALSE
 		target.blob_act(src) //hit the turf if it is
 	for(var/atom/inside in target)
+		if(QDELETED(inside))
+			continue
 		if(!inside.CanPass(src, get_dir(target, src))) //is anything in the turf impassable
 			make_blob = FALSE
 		if(!inside.can_blob_attack())

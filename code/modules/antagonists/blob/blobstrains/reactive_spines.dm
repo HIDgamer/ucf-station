@@ -18,7 +18,7 @@
 		COOLDOWN_START(src, retaliate_cooldown, 2.5 SECONDS) // 2.5 seconds before auto-retaliate can whack everything within 1 tile again, refactor this somehow
 		damaged.visible_message(span_boldwarning("The blob retaliates, lashing out!"))
 		for(var/atom/thing in range(1, damaged))
-			if(!thing.can_blob_attack())
+			if(QDELETED(thing) || !thing.can_blob_attack())
 				continue
 			var/attacked_turf = get_turf(thing)
 			if(isliving(thing) && !HAS_TRAIT(thing, TRAIT_BLOB_ALLY)) // Make sure to inject strain-reagents with automatic attacks when needed.
